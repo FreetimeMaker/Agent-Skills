@@ -1,0 +1,12 @@
+{
+  "name": "freetime-maker",
+  "owner": { "name": "Freetime Maker" },
+  "plugins": [
+    {
+      "name": "freetime-agent-skills",
+      "source": "./",
+      "description": "Freetime Maker product skills and offline documentation references.",
+      "category": "engineering"
+    }
+  ]
+}

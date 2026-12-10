@@ -1,0 +1,8 @@
+{
+  "name": "freetime-agent-skills",
+  "description": "Freetime Maker product skills with bundled setup, integration, and troubleshooting references.",
+  "author": { "name": "Freetime Maker" },
+  "homepage": "https://docs.free-time.me/",
+  "repository": "https://github.com/FreetimeMaker/Agent-Skills",
+  "license": "GPL-3.0"
+}

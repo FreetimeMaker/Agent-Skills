@@ -1,0 +1,84 @@
+---
+name: design
+description: "Check module boundaries and design conventions before changing or consuming Freetime Core."
+---
+
+<!-- Freetime Docs (v2.x), https://docs.free-time.me/projects/freetime-core/design/
+     Copyright Freetime Maker; GPL-3.0; source revision cf4ab3acc8600eee91134e1ae5934f46d38e50d7. -->
+
+# Design & Liquid Glass
+
+Freetime Core 4.1.0 uses **Material 3 Expressive + Material You** as the shared Android UI foundation. The Design module no longer acts as a separate Material-free component framework.
+
+## App theme
+
+Use Material 3 components directly and wrap the application with `AppTheme`:
+
+```kotlin
+AppTheme(
+    themeMode = ThemeMode.AUTO_TIME,
+    floatingBottomNavigationGlassEnabled = true,
+) {
+    AppContent()
+}
+```
+
+The shared theme provides Material 3 Expressive motion, Material You dynamic colors on Android 12+, regular color schemes on older versions, and `SYSTEM`, `LIGHT`, `DARK`, `OLED` and `AUTO_TIME` modes.
+
+The default automatic schedule uses light mode from 07:00 and dark mode from 19:00.
+
+## App-owned theme templates
+
+Introduced in 3.1.0 and retained in 4.1.0, the copyable templates are under `com.freetime.design.templates.material3` and `com.freetime.design.templates.expressive`. The former uses classic `MaterialTheme`, the latter `MaterialExpressiveTheme` and expressive motion. Both separate colors, typography, shapes and theme composition, with light/dark previews and optional Freetime adapters that disable navigation glass.
+
+The templates use Material defaults as starting values, make Material You opt-in and leave scheduling/OLED behavior to the app. They do not change the root `AppTheme` defaults. Their source guide is in `Design/src/commonMain/kotlin/com/freetime/design/templates/README.md`. Maintainers can compile-check them with `sh gradlew :Design:checkTemplates`.
+
+Material You is Android-only. Desktop uses regular light/dark schemes. Theme APIs live in shared `commonMain`; platform color/time implementations supply the differences.
+
+## Liquid Glass
+
+In the default `AppTheme` path, Liquid Glass is reserved for the floating bottom navigation. Cards, dialogs, buttons, text fields, top bars and normal content surfaces should use Material 3 Expressive.
+
+```kotlin
+FloatingBottomNavigationGlassRoot(
+    source = { AppBackground() },
+) {
+    FloatingBottomNavigationBar(
+        items = tabs,
+        selectedItemIndex = selectedIndex,
+        onItemSelected = { selectedIndex = it },
+        searchItem = searchItem,
+        onSearchSelected = ::openSearch,
+    )
+}
+```
+
+The navigation layout uses a 64dp capsule, a 56dp sliding frosted selection pill, up-to-96dp tabs, 6dp inset and an optional separate 56dp circular search action.
+
+## Disabling glass
+
+The global setting is exposed through `LocalFloatingBottomNavigationGlassEnabled`. Apps that own their Material theme can provide only this setting:
+
+```kotlin
+ProvideFloatingBottomNavigationGlass(
+    enabled = settings.floatingBottomNavigationGlassEnabled
+) {
+    AppContent()
+}
+```
+
+When disabled, the navigation automatically falls back to Material styling.
+
+## Migrating from 2.x
+
+Remove generic glass APIs including `Modifier.liquidGlass()`, `Modifier.liquidGlassCapsule()`, `Modifier.liquidGlassCircle()`, `LiquidGlassContainer`, `LiquidGlassIconButton`, `LiquidGlassRoot`, `LocalLiquidGlassEnabled` and `ProvideLiquidGlass`.
+
+Replace them with Material 3 surfaces and use the dedicated floating navigation glass APIs only where appropriate.
+
+## Explicit full-glass templates
+
+The separate `templates.material3glass`, `templates.expressiveglass` and `templates.fullglass` packages opt into glass content surfaces. They do not change the default theme rule or automatically restyle existing Material components. Keep caller-owned navigation state, insets and scroll behavior when using template wrappers. See the [source guide](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Design/README.md) for the larger template API.
+
+The navigation snippet above assumes host-owned `tabs`, `selectedIndex`, `searchItem`, background content and callbacks; it is a wiring fragment, not a complete screen. For a runnable implementation use the [local sample](./getting-started.md#getting-started-local-sample-targets).
+
+Source check **2026-12-04**: [shared theme](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Design/src/commonMain/kotlin/com/freetime/design/Theme.kt) and [sample wiring](https://github.com/FreetimeMaker/Freetime-Core/blob/b97382d07475c4a35bf4a40c4ee7c5223f855c6b/Sample/src/commonMain/kotlin/com/freetime/sample/SampleApp.kt). No compilation or visual testing was performed; see the [review limits](./index.md#freetime-core-source-review).
