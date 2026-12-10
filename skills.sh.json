@@ -1,0 +1,21 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "APIs and Libraries",
+      "description": "Integrate Freetime services, libraries, and package sources.",
+      "skills": ["all-api", "freetime-core", "freetime-repositories"]
+    },
+    {
+      "title": "Android Apps",
+      "description": "Set up, develop, and troubleshoot Freetime Android apps.",
+      "skills": ["dualist", "geoweather", "luma-store", "supersmp-companion"]
+    },
+    {
+      "title": "Publishing and Tools",
+      "description": "Work with the Freetime blog, license generator, IDE plugin, and desktop tools.",
+      "skills": ["md-blog", "license-generator", "multi-ai-chat", "xmrigui"]
+    }
+  ]
+}

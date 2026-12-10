@@ -1,5 +1,7 @@
 # Agent-Skills
 
+[![skills.sh](https://skills.sh/b/freetimemaker/agent-skills)](https://skills.sh/freetimemaker/agent-skills)
+
 The official Agent Skills for Freetime Maker products, based on the [current Freetime Docs](https://docs.free-time.me/).
 
 ## Skills
@@ -33,13 +35,24 @@ After this layout is published to GitHub, add the marketplace and install the bu
 /plugin install freetime-agent-skills@freetime-maker
 ```
 
-### Editable files for other agents
+### Install with the skills.sh CLI
+
+List available skills or install one by name:
 
 ```sh
-npx skills@latest add FreetimeMaker/Agent-Skills
+npx skills@latest add FreetimeMaker/Agent-Skills --list
+npx skills@latest add FreetimeMaker/Agent-Skills --skill freetime-core
 ```
 
+Omit `--skill` to choose from the full collection interactively.
+
 For manual installation, copy a complete product directory from `skills/` into your agent’s skill directory, such as `.agents/skills/` for a Codex project. Keep `references/` alongside `SKILL.md`. Then ask for the matching task or name the skill explicitly, for example `$freetime-core` in Codex.
+
+## Publishing on skills.sh
+
+From the repository root, run `npx skills@latest add . --list` to verify that the CLI discovers the skills without installing them. Publish the changes to the default branch of the public `FreetimeMaker/Agent-Skills` GitHub repository.
+
+Skills appear on skills.sh after users install them from the GitHub repository with CLI telemetry enabled. Listing the skills locally or opening the repository page does not trigger indexing. No separate publish command or npm package is required. The root `skills.sh.json` controls how the skills are grouped on the repository page once indexed.
 
 ## Maintaining the catalog
 
